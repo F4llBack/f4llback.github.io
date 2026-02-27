@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenNewsreel - DuckCode</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Archivo:wght@300;400;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="../style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="../index.html" style="text-decoration:none;color:inherit;">
+                    <h1 class="logo">DuckCode</h1>
+                </a>
+                <div class="swiss-badge"></div>
+            </div>
+            <div class="location">Open Source</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2 class="hero-title">
+                <strong>OpenNewsreel</strong> — news to short-form content
+            </h2>
+            <p class="hero-description">
+                A modular Python pipeline that scrapes news, ranks stories with AI, turns them into natural narration,
+                and renders short-form videos with subtitles and supporting images.
+            </p>
+
+            <div class="project-tags" style="margin-top: 16px;">
+                <span class="tag highlight">Python</span>
+                <span class="tag">AI</span>
+                <span class="tag">Video Generation</span>
+                <span class="tag">News</span>
+            </div>
+
+            <div style="margin-top: 22px; display:flex; gap:12px; flex-wrap:wrap;">
+                <a class="github-link" href="https://github.com/f4llback/OpenNewsreel" target="_blank"
+                    rel="noopener noreferrer">GitHub Repo</a>
+                <a class="github-link" href="../index.html#projects">Back to Projects</a>
+            </div>
+        </section>
+
+        <section class="principles">
+            <div class="principles-container">
+                <h2 class="section-title">How it works</h2>
+
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-number">01</div>
+                        <h3 class="principle-title">Ingest & Rank</h3>
+                        <p class="principle-description">
+                            Scrapes sources, extracts metadata, and uses AI ranking to select the most relevant stories.
+                            Optional deduping prevents reprocessing.
+                        </p>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-number">02</div>
+                        <h3 class="principle-title">Narrate</h3>
+                        <p class="principle-description">
+                            Extracts article text and images, rewrites the story into a natural “someone telling it”
+                            script,
+                            and generates TTS narration.
+                        </p>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-number">03</div>
+                        <h3 class="principle-title">Render</h3>
+                        <p class="principle-description">
+                            Selects a background video, trims it to narration length, mixes quiet music, renders
+                            word-by-word subtitles,
+                            overlays images, and exports the final video.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects">
+            <div class="projects-container">
+                <h2 class="section-title">Roadmap</h2>
+
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-number">A</div>
+                        <h3 class="principle-title">Settings & Control</h3>
+                        <p class="principle-description">
+                            Narration tone (slang / professional / neutral), voice selection, optional header/banner,
+                            and more rendering presets.
+                        </p>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-number">B</div>
+                        <h3 class="principle-title">Better Source Support</h3>
+                        <p class="principle-description">
+                            More site adapters, cleaner extraction, stronger dedupe logic, and configurable ranking
+                            strategies.
+                        </p>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-number">C</div>
+                        <h3 class="principle-title">Quality & Safety</h3>
+                        <p class="principle-description">
+                            Consistent subtitle timing, image placement rules, and guardrails to avoid duplicates and
+                            low-quality outputs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team">
+            <div class="team-container">
+                <h2 class="section-title">Getting started</h2>
+
+                <div class="principle-card" style="max-width: 900px;">
+                    <h3 class="principle-title">Local setup (example)</h3>
+                    <p class="principle-description" style="margin-bottom: 0;">
+                        Add your real commands once your repo is ready:
+                    </p>
+                    <pre style="margin-top: 14px; overflow:auto;">
+                        <code>
+git clone https://github.com/yourname/opennewsreel
+cd opennewsreel
+                        </code>
+                    </pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>OpenNewsreel</h3>
+                    <p>
+                        Open-source automation for turning news into short-form video — focused on modular design and
+                        practical output quality.
+                    </p>
+                    <span class="opensource-badge">CC BY-NC-SA 4.0</span>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="https://github.com/f4llback" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 DuckCode. Built with a commitment to privacy and transparency.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

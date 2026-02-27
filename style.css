@@ -1,0 +1,590 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0A0A0A;
+    --fg: #FAFAFA;
+    --accent: #E63946;
+    --accent-light: #FF6B7A;
+    --border: #2A2A2A;
+    --card-bg: #121212;
+    --muted: #999999;
+    --highlight: #1A1A1A;
+}
+
+body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 100px, rgba(230, 57, 70, 0.05) 100px, rgba(230, 57, 70, 0.05) 101px),
+        repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(230, 57, 70, 0.05) 100px, rgba(230, 57, 70, 0.05) 101px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+header {
+    padding: 60px 40px;
+    border-bottom: 3px solid var(--fg);
+    position: relative;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Archivo', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.swiss-badge {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swiss-badge::before,
+.swiss-badge::after {
+    content: '';
+    position: absolute;
+    background: white;
+}
+
+.swiss-badge::before {
+    width: 24px;
+    height: 6px;
+}
+
+.swiss-badge::after {
+    width: 6px;
+    height: 24px;
+}
+
+.location {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 40px;
+}
+
+.hero-title {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    max-width: 900px;
+}
+
+.hero-title strong {
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.hero-location {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--fg);
+    color: var(--bg);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.principles {
+    background: var(--card-bg);
+    padding: 100px 40px;
+    border-top: 3px solid var(--border);
+    border-bottom: 3px solid var(--border);
+}
+
+.principles-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    letter-spacing: -0.02em;
+}
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1px;
+    background: var(--border);
+}
+
+.principle-card {
+    background: var(--bg);
+    padding: 50px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.principle-card:hover {
+    background: var(--accent);
+    transform: scale(1.02);
+    z-index: 10;
+}
+
+.principle-number {
+    font-family: 'Archivo', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.principle-title {
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.principle-description {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.principle-card:hover .principle-description {
+    color: var(--fg);
+}
+
+.projects {
+    padding: 100px 40px;
+}
+
+.projects-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.projects-grid {
+    display: grid;
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    padding: 50px;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover::before {
+    transform: scaleY(1);
+    transform-origin: top;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    transform: translateX(10px);
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.project-title {
+    font-family: 'Archivo', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.project-status {
+    padding: 6px 12px;
+    background: var(--highlight);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    color: var(--fg);
+}
+
+.project-status.active {
+    background: #1B4D3E;
+    color: #4ADE80;
+}
+
+.project-status.development {
+    background: #4A3500;
+    color: #FCD34D;
+}
+
+.project-description {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    padding: 8px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tag.highlight {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+}
+
+.project-link-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover .project-link-icon {
+    opacity: 1;
+    color: var(--accent);
+    transform: translate(5px, -5px);
+}
+
+.team {
+    background: var(--bg);
+    padding: 100px 40px;
+}
+
+.team-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--border);
+}
+
+.team-member {
+    background: var(--card-bg);
+    padding: 50px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.team-member:hover {
+    background: var(--highlight);
+    z-index: 10;
+}
+
+.member-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 0;
+    margin: 0 auto 30px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--muted);
+    border: 3px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-member:hover .member-photo {
+    border-color: var(--accent);
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-name {
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.member-role {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+}
+
+.member-bio {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+}
+
+.github-link:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--fg);
+    transform: translateY(-2px);
+}
+
+.github-icon {
+    width: 18px;
+    height: 18px;
+}
+
+footer {
+    background: var(--card-bg);
+    color: var(--fg);
+    padding: 80px 40px 40px;
+    border-top: 3px solid var(--border);
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.footer-about h3 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.footer-about p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.opensource-badge {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+}
+
+.footer-links h4 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-light);
+}
+
+.footer-bottom {
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+    .header-container {
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .principles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 40px 20px;
+    }
+
+    .hero,
+    .principles,
+    .projects,
+    .team,
+    footer {
+        padding: 60px 20px;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title,
+.hero-description,
+.hero-location {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-description {
+    animation-delay: 0.2s;
+}
+
+.hero-location {
+    animation-delay: 0.4s;
+}
